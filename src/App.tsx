@@ -8,10 +8,10 @@ function App() {
   return (
     <>
       <div>
-        <Menu>
+        {/* <Menu>
           <MenuItem to="/" label="Сканування" />
           <MenuItem to="/scanned" label="Відскановані" />
-        </Menu>
+        </Menu> */}
 
         <Routes>
           <Route path="/" element={<Scan />} />
