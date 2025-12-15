@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import Orders from './components/pages/Orders'
 import Scan from './components/pages/Scan'
-import Menu, { MenuItem } from './components/ui/Menu/Menu'
+// import Menu, { MenuItem } from './components/ui/Menu/Menu'
 
 function App() {
 

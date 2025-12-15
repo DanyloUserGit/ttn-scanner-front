@@ -1,4 +1,4 @@
-import { $api } from "../../http/api";
+// import { $api } from "../../http/api";
 import Loader from "../Loader/Loader";
 import ScannerInput from "../ui/ScannerInput/ScannerInput";
 import { useState } from "react";
@@ -6,15 +6,15 @@ import { useState } from "react";
 export default function Scan() {
     const [loading, setLoading] = useState(false);
 
-    const handleScan = async(value: string) => {
+    const handleScan = async (value: string) => {
         // if(!value) return
-        // setLoading(true)
+        setLoading(true)
         // try {
         //     const res = await $api.post('/scan', {
         //         ttn:value
         //     })
         //     if(res.statusText!=="OK") console.log(res);
-        //     setLoading(false)
+        setLoading(false)
         // } catch (error) {
         //     console.log(error);
         // }
