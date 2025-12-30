@@ -1,29 +1,36 @@
-// import { $api } from "../../http/api";
+import { useState } from "react";
+import { useNotification } from "../../hooks/Notification";
+import { $api } from "../../http/api";
 import Loader from "../Loader/Loader";
 import ScannerInput from "../ui/ScannerInput/ScannerInput";
-import { useState } from "react";
 
 export default function Scan() {
     const [loading, setLoading] = useState(false);
-
+    const notify = useNotification();
     const handleScan = async (value: string) => {
-        // if(!value) return
-        setLoading(true)
-        // try {
-        //     const res = await $api.post('/scan', {
-        //         ttn:value
-        //     })
-        //     if(res.statusText!=="OK") console.log(res);
-        setLoading(false)
-        // } catch (error) {
-        //     console.log(error);
-        // }
-        alert(value);
+        if (!value) return;
+
+        setLoading(true);
+        try {
+            await $api.post('/scan', { ttn: value });
+            notify('Відскановано успішно');
+        } catch (error) {
+            notify(`${(error as any).response?.data?.message}`, true);
+        } finally {
+            setLoading(false);
+        }
     };
 
+
     return (
-        <div className="mt-6">
-            {loading ? <Loader /> : <ScannerInput onScan={handleScan} />}
+        <div className="mt-6 relative">
+            <ScannerInput onScan={handleScan} />
+
+            {loading && (
+                <div className="absolute inset-0 bg-white/60 flex items-center justify-center">
+                    <Loader />
+                </div>
+            )}
         </div>
     );
 }
