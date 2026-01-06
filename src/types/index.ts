@@ -6,3 +6,4 @@ export interface ScanI {
     orderId: string;
     statusTTN: boolean;
 }
+export type NotificationType = "success" | "process" | "error" | "duplicate";

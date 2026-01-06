@@ -13,9 +13,13 @@ export default function Scan() {
         setLoading(true);
         try {
             await $api.post('/scan', { ttn: value });
-            notify('Відскановано успішно');
+            notify("success", 'Відскановано успішно');
         } catch (error) {
-            notify(`${(error as any).response?.data?.message}`, true);
+            if ((error as any).response?.data?.message === "ТТН вже у системі") {
+                notify('process', `${(error as any).response?.data?.message}`, true);
+            } else {
+                notify('error', `${(error as any).response?.data?.message}`, true);
+            }
         } finally {
             setLoading(false);
         }

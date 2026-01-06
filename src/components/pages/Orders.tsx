@@ -23,7 +23,7 @@ export default function Orders() {
                 setOrders(res.data.data)
                 setTotalPages(res.data.totalPages)
             } catch (error) {
-                notify(`${(error as any).response?.data?.message}`, true);
+                notify("error",`${(error as any).response?.data?.message}`, true);
             }
 
         }
