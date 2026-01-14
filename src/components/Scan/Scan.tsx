@@ -9,7 +9,7 @@ export default function Scan({ scan }: { scan: ScanI }) {
       <td className="border-2 border-gray p-2">{scan.id}</td>
       <td className="border-2 border-gray p-2">{scan.ttn}</td>
       <td className="border-2 border-gray p-2">{date}</td>
-      <td className="border-2 border-gray p-2">{scan.orderId}</td>
+      <td className="border-2 border-gray p-2">{scan.orderId ?? "-"}</td>
       <td className="border-2 border-gray p-2">{scan.statusTTN ? "так" : "ні"}</td>
     </tr>
   );
