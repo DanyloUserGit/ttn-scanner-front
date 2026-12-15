@@ -29,7 +29,7 @@ React 19 · TypeScript · Vite · React Router 7 · Tailwind CSS · axios · How
 
 ```bash
 npm install
-echo "VITE_BASE_URL=http://localhost:8000/api" > .env
+cp .env.example .env
 npm run dev
 ```
 
