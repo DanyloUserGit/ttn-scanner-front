@@ -1,73 +1,44 @@
-# React + TypeScript + Vite
+# TTN Scanner — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web UI for a warehouse parcel-scanning station. Works with a USB barcode scanner: the input is always focused, a scan ends with `Enter`, and every result is confirmed with a sound and a toast, so the operator doesn't have to look at the screen.
 
-Currently, two official plugins are available:
+**Live demo:** https://ttn-scanner-front.vercel.app
+Backend: [ttn-scanner-back](https://github.com/DanyloUserGit/ttn-scanner-back)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **Scan**: send a Nova Poshta waybill (TTN) to the backend, which finds and marks the order in SalesDrive CRM
+- **Returns**: a separate mode for scanning returned parcels
+- **Scanned list**: paginated history (TTN, scan date, order ID, return flag)
+- **Audio feedback** (Howler.js): different sounds for success, "already scanned" and error
+- Toast notifications with backend error messages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+React 19 · TypeScript · Vite · React Router 7 · Tailwind CSS · axios · Howler.js · Day.js
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Pages
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Route | Page |
+|---|---|
+| `/` | Scanning |
+| `/povernenna` | Return scanning |
+| `/scanned` | Scanned parcels |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Getting started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+echo "VITE_BASE_URL=http://localhost:8000/api" > .env
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+| Variable | Description |
+|---|---|
+| `VITE_BASE_URL` | Backend API URL |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- `npm run dev`: dev server
+- `npm run build`: type-check and production build
+- `npm run preview`: preview the build
