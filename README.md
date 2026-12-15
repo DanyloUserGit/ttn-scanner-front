@@ -3,7 +3,7 @@
 Web UI for a warehouse parcel-scanning station. Works with a USB barcode scanner: the input is always focused, a scan ends with `Enter`, and every result is confirmed with a sound and a toast, so the operator doesn't have to look at the screen.
 
 **Live demo:** https://ttn-scanner-front.vercel.app
-Backend: [ttn-scanner-back](https://github.com/DanyloUserGit/ttn-scanner-back)
+Backend: [ttn-scanner-back](https://github.com/danylo-manuliak/ttn-scanner-back)
 
 ## Features
 
